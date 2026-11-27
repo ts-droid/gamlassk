@@ -224,32 +224,34 @@ export default function Home() {
               )}
             </p>
             <div className="grid gap-6 md:grid-cols-3">
-              {latestNews.map((news) => (
+              {latestNews.map((news, index) => (
                 <button
                   key={news.id}
                   type="button"
-                  className="text-left"
+                  className={`group min-w-0 text-left rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#002653] focus-visible:ring-offset-4 ${index === 0 ? "md:col-span-3" : ""}`}
                   onClick={() => setSelectedNews(news)}
                 >
-                <Card className="h-full cursor-pointer transition-shadow hover:shadow-lg">
+                <Card className={`h-full overflow-hidden py-0 cursor-pointer transition-shadow hover:shadow-lg ${index === 0 ? "border-t-4 border-t-[#e9b52b] md:grid md:grid-cols-2 md:gap-x-4 md:gap-y-0" : ""}`}>
                   {news.imageUrl && (
                     <img 
                       src={news.imageUrl} 
                       alt={news.title} 
-                      className="w-full h-48 object-cover rounded-t-lg"
+                      className={`w-full object-cover ${index === 0 ? "h-64 md:h-full md:min-h-80 md:row-span-2" : "h-48"}`}
                     />
                   )}
-                  <CardHeader>
-                    <CardTitle>{news.title}</CardTitle>
+                  <CardHeader className={index === 0 ? `pt-7 pb-3 md:pt-10 ${!news.imageUrl ? "md:col-span-2" : ""}` : "pt-6"}>
+                    {index === 0 && <p className="mb-2 text-xs font-bold uppercase tracking-widest text-[#002653]">Senaste nytt</p>}
+                    <CardTitle className={index === 0 ? "text-3xl leading-tight md:text-4xl" : "text-xl leading-snug"}>{news.title}</CardTitle>
                     <CardDescription>
                       {news.publishedAt && new Date(news.publishedAt).toLocaleDateString("sv-SE")}
                     </CardDescription>
                   </CardHeader>
-                  <CardContent>
+                  <CardContent className={index === 0 ? `pb-8 md:pb-10 ${!news.imageUrl ? "md:col-span-2" : ""}` : "pb-6"}>
                     <div 
-                      className="text-sm text-gray-600 line-clamp-3 prose prose-sm max-w-none"
+                      className={`text-gray-600 prose max-w-none ${index === 0 ? "text-base line-clamp-4" : "text-sm prose-sm line-clamp-3"}`}
                       dangerouslySetInnerHTML={{ __html: news.content }}
                     />
+                    <span className="mt-5 inline-block text-sm font-semibold text-[#002653] group-hover:underline">Läs hela nyheten →</span>
                   </CardContent>
                 </Card>
                 </button>

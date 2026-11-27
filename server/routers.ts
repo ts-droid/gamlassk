@@ -200,7 +200,7 @@ export const appRouter = router({
         .from(news)
         .where(isNotNull(news.publishedAt)) // Only published news
         .orderBy(desc(news.publishedAt))
-        .limit(3);
+        .limit(4);
     }),
     list: manageNewsProcedure.query(async () => {
       const db = await getDb();
